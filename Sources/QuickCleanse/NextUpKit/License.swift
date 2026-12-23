@@ -1,3 +1,4 @@
+#if !APPSTORE
 import Combine
 import CryptoKit
 import Foundation
@@ -89,3 +90,4 @@ final class LicenseStore: ObservableObject {
         License.plan(of: text).flatMap { $0.unlocks(product) ? $0 : nil }
     }
 }
+#endif

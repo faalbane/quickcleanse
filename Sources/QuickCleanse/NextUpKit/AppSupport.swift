@@ -2,12 +2,18 @@ import AppKit
 import ServiceManagement
 
 enum NextUp {
+    #if APPSTORE
+    // Pages without prices. An app from the App Store may not lead to another way of paying.
+    static let privacy = URL(string: "https://nextuptechnologies.co/app-privacy")!
+    static let help = URL(string: "https://nextuptechnologies.co/app-support")!
+    #else
     static let macApps = URL(string: "https://nextuptechnologies.co/mac")!
     static let pricing = URL(string: "https://nextuptechnologies.co/mac#pricing")!
     static let privacy = URL(string: "https://nextuptechnologies.co/mac-privacy")!
     static let coffee = URL(string: "https://buymeacoffee.com/faalbane")!
     static let releases = URL(string: "https://github.com/faalbane/quickcleanse/releases/latest")!
     static let help = URL(string: "https://github.com/faalbane/quickcleanse/issues")!
+    #endif
 
     static var appName: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String ?? ProcessInfo.processInfo.processName
