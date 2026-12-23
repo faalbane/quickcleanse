@@ -66,10 +66,12 @@ enum NextUpMenu {
     static func closingItems(settings: @escaping @MainActor () -> Void) -> [NSMenuItem] {
         var items: [NSMenuItem] = [ActionItem("Settings…", key: ",", run: settings), ActionItem("About \(NextUp.appName)", run: showAbout)]
         #if !APPSTORE
-        items.append(ActionItem("Check for Updates…") { NSWorkspace.shared.open(NextUp.releases) })
+        items += [
+            ActionItem("Check for Updates…") { NSWorkspace.shared.open(NextUp.releases) },
+            ActionItem("More Apps by NextUp Technologies") { NSWorkspace.shared.open(NextUp.macApps) },
+        ]
         #endif
         items += [
-            ActionItem("More Apps by NextUp Technologies") { NSWorkspace.shared.open(NextUp.macApps) },
             .separator(),
             NSMenuItem(title: "Quit \(NextUp.appName)", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"),
         ]
@@ -81,7 +83,11 @@ enum NextUpMenu {
         centered.alignment = .center
         centered.paragraphSpacing = 4
         let credits = NSMutableAttributedString()
-        for (title, link) in [("More apps by NextUp Technologies", NextUp.macApps), ("Help", NextUp.help), ("Privacy", NextUp.privacy)] {
+        var links = [("Help", NextUp.help), ("Privacy", NextUp.privacy)]
+        #if !APPSTORE
+        links.insert(("More apps by NextUp Technologies", NextUp.macApps), at: 0)
+        #endif
+        for (title, link) in links {
             credits.append(NSAttributedString(string: (credits.length == 0 ? "" : "\n") + title, attributes: [
                 .link: link, .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize), .paragraphStyle: centered,
             ]))

@@ -1,3 +1,4 @@
+#if !APPSTORE
 import SwiftUI
 
 /// Buy, enter or remove a license key.
@@ -34,3 +35,4 @@ struct LicenseSection: View {
         if !rejected { entry = "" }
     }
 }
+#endif

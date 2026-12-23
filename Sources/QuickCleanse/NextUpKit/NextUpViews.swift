@@ -26,7 +26,9 @@ struct ProblemText: View {
 struct NextUpFooter: View {
     var body: some View {
         VStack(spacing: 4) {
+            #if !APPSTORE
             Link("More apps by NextUp Technologies", destination: NextUp.macApps)
+            #endif
             HStack(spacing: 12) {
                 Text("Version \(NextUp.version)")
                 Link("Privacy", destination: NextUp.privacy)
