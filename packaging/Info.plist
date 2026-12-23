@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>QuickCleanse</string>
+	<key>CFBundleExecutable</key>
+	<string>QuickCleanse</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>@BUNDLE_ID@</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>QuickCleanse</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>@VERSION@</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+	<key>NSAccentColorName</key>
+	<string>AccentColor</string>
+	<key>NSAppDataUsageDescription</key>
+	<string>QuickCleanse shows how much data an app keeps on your Mac before you uninstall it.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>QuickCleanse looks for large files here because you chose a folder that holds your Desktop.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>QuickCleanse looks for large files here because you chose a folder that holds your Documents.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>QuickCleanse looks here for installers older than 30 days, and for large files if you ask it to.</string>
+	<key>NSFileProviderDomainUsageDescription</key>
+	<string>QuickCleanse looks for large files in the cloud folder you chose. It does not download any.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 NextUp Technologies LLC</string>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>QuickCleanse looks for large files on the network disk you chose.</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>QuickCleanse looks for large files on the disk you chose.</string>
+</dict>
+</plist>
